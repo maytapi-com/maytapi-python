@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maytapi"
+dynamic = ["version"]
+description = "Python client for the Maytapi WhatsApp API: send text, media and group messages, check numbers, parse webhooks. Sync (requests) and async (httpx). Unofficial; not affiliated with Meta."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Maytapi team" }]
+keywords = ["whatsapp", "whatsapp-api", "whatsapp-bot", "chatbot", "webhook"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Framework :: AsyncIO",
+  "Topic :: Communications :: Chat",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = ["requests>=2.25"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.24"]
+dev = ["pytest>=7", "responses>=0.23", "httpx>=0.24", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://maytapi.com/guides/send-whatsapp-message-python"
+Documentation = "https://maytapi.com/whatsapp-api-documentation"
+Source = "https://github.com/maytapi-com/maytapi-python"
+
+[tool.hatch.version]
+path = "maytapi/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["maytapi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["maytapi", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
