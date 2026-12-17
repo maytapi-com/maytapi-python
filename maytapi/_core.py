@@ -178,26 +178,55 @@ _STATUS_ERRORS = {
 }
 
 
+def _error_details(body: Any) -> Tuple[Optional[str], Optional[str]]:
+    """Find the error message and code in a Maytapi error body.
+
+    Seen formats::
+
+        {"success": false, "message": "..."}
+        {"success": false, "error": {"message": "...", "code": "..."}}
+        {"success": false, "data": {"type": "error", "message": "Lib not loaded", "code": "W05"}}
+    """
+    if not isinstance(body, dict):
+        return None, None
+    message: Any = None
+    code: Any = body.get("code")
+    for key in ("message", "error", "data"):
+        value = body.get(key)
+        if isinstance(value, dict):
+            if code is None:
+                code = value.get("code")
+            value = value.get("message")
+        if isinstance(value, str) and value:
+            message = value
+            break
+    if message is None and isinstance(body.get("error"), dict):
+        message = str(body["error"])
+    return message, (str(code) if code not in (None, "") else None)
+
+
 def handle_response(status_code: int, body: Any) -> Any:
     """Return the parsed body or raise :class:`MaytapiError`.
 
     ``body`` is the parsed JSON, the raw text, or bytes for binary endpoints.
-    Maytapi reports most failures as ``{"success": false, "message": ...}``
-    (sometimes with HTTP 200), so both the status and the flag are checked.
+    Maytapi reports most failures as ``{"success": false, ...}`` (sometimes
+    with HTTP 200), so both the status and the flag are checked. The message
+    is read from ``message``, ``error`` or ``data.message``; a Maytapi error
+    code (e.g. ``W05``) is appended to the text and kept on ``error.code``.
     """
-    message = None
-    if isinstance(body, dict):
-        message = body.get("message") or body.get("error")
-        if isinstance(message, dict):
-            message = message.get("message") or str(message)
+    message, code = _error_details(body)
 
     if status_code >= 400:
         cls = _STATUS_ERRORS.get(status_code, MaytapiError)
         if not message and isinstance(body, str) and body:
             message = body[:500]
-        raise cls(str(message or f"HTTP {status_code}"), status_code, body)
+        text = message or f"HTTP {status_code}"
+    elif isinstance(body, dict) and body.get("success") is False:
+        cls = MaytapiError
+        text = message or "request failed"
+    else:
+        return body
 
-    if isinstance(body, dict) and body.get("success") is False:
-        raise MaytapiError(str(message or "request failed"), status_code, body)
-
-    return body
+    if code:
+        text = f"{text} ({code})"
+    raise cls(text, status_code, body, code=code)
