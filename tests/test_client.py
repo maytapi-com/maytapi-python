@@ -148,6 +148,20 @@ def test_success_false_with_200_raises(client):
 
 
 @responses.activate
+def test_error_message_and_code_in_data(client):
+    # Phone not connected: getGroups answers HTTP 200 with the error under "data".
+    body = {"success": False, "data": {"type": "error", "message": "Lib not loaded", "code": "W05"}}
+    responses.get(f"{BASE}/111/getGroups", json=body)
+    with pytest.raises(MaytapiError) as info:
+        client.get_groups(111)
+    assert info.value.message == "Lib not loaded (W05)"
+    assert info.value.code == "W05"
+    assert info.value.status == 200
+    assert info.value.response == body
+    assert str(info.value) == "[200] Lib not loaded (W05)"
+
+
+@responses.activate
 def test_non_json_error_body(client):
     responses.get(f"{BASE}/listPhones", body="Bad Gateway", status=502)
     with pytest.raises(MaytapiError, match="Bad Gateway"):
