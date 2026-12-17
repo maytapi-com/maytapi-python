@@ -100,6 +100,18 @@ def test_success_false_raises():
         run(make_client(handler).send_text(111, "905301234567", "x"))
 
 
+def test_error_message_and_code_in_data():
+    def handler(request):
+        body = {"success": False, "data": {"type": "error", "message": "Lib not loaded", "code": "W05"}}
+        return httpx.Response(200, json=body)
+
+    with pytest.raises(MaytapiError) as info:
+        run(make_client(handler).get_groups(111))
+    assert info.value.message == "Lib not loaded (W05)"
+    assert info.value.code == "W05"
+    assert info.value.status == 200
+
+
 def test_connection_error_wrapped():
     def handler(request):
         raise httpx.ConnectError("down", request=request)
