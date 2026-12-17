@@ -11,6 +11,7 @@ class MaytapiError(Exception):
         message: Human readable error message (from the API when available).
         status_code: Alias of ``status``.
         response: Parsed JSON body (or raw text) returned by the API, if any.
+        code: Maytapi error code such as ``"W05"``, or ``None``.
     """
 
     def __init__(
@@ -18,11 +19,13 @@ class MaytapiError(Exception):
         message: str,
         status_code: Optional[int] = None,
         response: Any = None,
+        code: Optional[str] = None,
     ) -> None:
         super().__init__(message)
         self.message = message
         self.status_code = status_code
         self.response = response
+        self.code = code
 
     @property
     def status(self) -> Optional[int]:
@@ -36,7 +39,7 @@ class MaytapiError(Exception):
     def __repr__(self) -> str:
         return (
             f"{type(self).__name__}(status={self.status_code!r}, "
-            f"message={self.message!r})"
+            f"message={self.message!r}, code={self.code!r})"
         )
 
 
