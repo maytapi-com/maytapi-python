@@ -9,3 +9,6 @@ dist/
 .ruff_cache/
 .coverage
 .DS_Store
+
+# docs-sync method drafts (see CONTRIBUTING.md)
+drafts/

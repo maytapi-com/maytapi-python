@@ -1,0 +1,10 @@
+#!/bin/sh
+# Commits in this public repo go out as the maytapi-com account, not a personal one.
+# Enable once per clone: git config core.hooksPath .githooks
+email=$(git config user.email)
+if [ "$email" != "maytapi.com@gmail.com" ]; then
+  echo "pre-commit: user.email is '$email'. Set it for this repo:"
+  echo "  git config user.name maytapi-com"
+  echo "  git config user.email maytapi.com@gmail.com"
+  exit 1
+fi
