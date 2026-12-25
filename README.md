@@ -7,6 +7,8 @@
 
 **[Start free (3-day trial, no card)](https://console.maytapi.com/register?utm_source=pypi&utm_medium=readme&utm_campaign=python_sdk)**
 
+Free sandbox: 5 numbers, no card — get your API key: https://console.maytapi.com/register?utm_source=pypi&utm_medium=readme&utm_campaign=python_sdk
+
 Send WhatsApp messages from Python: text, images, documents, group messages, number checks,
 and incoming messages and delivery receipts on a webhook. Sync client on `requests`, async
 client on `httpx`, fully typed.
