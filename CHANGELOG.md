@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Packaging metadata only, no code changes: new project links (Get API key, Pricing,
+  Changelog), more keywords, and a sandbox note at the top of the README.
+
 ## 0.1.1
 
 - Fix: errors returned under `data` (e.g. `getGroups` on a phone that is not connected:
