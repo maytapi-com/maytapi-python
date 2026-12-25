@@ -11,7 +11,17 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [{ name = "Maytapi team" }]
-keywords = ["whatsapp", "whatsapp-api", "whatsapp-bot", "chatbot", "webhook"]
+keywords = [
+  "whatsapp",
+  "whatsapp-api",
+  "whatsapp-bot",
+  "chatbot",
+  "webhook",
+  "whatsapp-api-python",
+  "unofficial-whatsapp-api",
+  "whatsapp-automation",
+  "send-whatsapp-message",
+]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
@@ -38,6 +48,9 @@ dev = ["pytest>=7", "responses>=0.23", "httpx>=0.24", "ruff>=0.5"]
 Homepage = "https://maytapi.com/guides/send-whatsapp-message-python"
 Documentation = "https://maytapi.com/whatsapp-api-documentation"
 Source = "https://github.com/maytapi-com/maytapi-python"
+"Get API key" = "https://console.maytapi.com/register?utm_source=pypi&utm_medium=project_urls&utm_campaign=python_sdk"
+Pricing = "https://maytapi.com/whatsapp-api-pricing"
+Changelog = "https://github.com/maytapi-com/maytapi-python/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "maytapi/_version.py"
